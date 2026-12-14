@@ -2,19 +2,19 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
   <!-- 카카오톡 및 SNS 공유 메타태그 (Open Graph) -->
   <title>도윤이의 첫 번째 생일에 초대합니다</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="도윤이의 첫 번째 생일에 초대합니다" />
-  <meta property="og:description" content="2027년 1월 2일 (토) 오후 12시 / 장소명" />
-  <!-- 아래 이미지 경로는 실제 업로드할 썸네일 이미지의 절대 URL로 수정하세요 -->
+  <meta property="og:description" content="2027년 1월 2일 (토) 오후 12시 / 워킹온더클라우드 (63빌딩 59층)" />
   <meta property="og:image" content="https://kyoohyunghan.github.io/doyoon-first-birthday-party-invitation-card/assets/thumb.jpg" />
   <meta property="og:url" content="https://kyoohyunghan.github.io/doyoon-first-birthday-party-invitation-card/" />
 
-  <!-- 폰트 및 스타일 라이브러리 (CDN) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <!-- 폰트 로딩 최적화 (다이나믹 서브셋) 및 스타일 라이브러리 (CDN) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
 
@@ -27,6 +27,7 @@
       --point-color: #937d6a;
       --accent-color: #d1b490;
       --line-color: #ede8e1;
+      --holiday-color: #c85a5a;
     }
 
     * {
@@ -49,10 +50,50 @@
       width: 100%;
       max-width: 440px;
       min-height: 100vh;
+      min-height: 100dvh;
       background-color: #ffffff;
       box-shadow: 0 0 25px rgba(0, 0, 0, 0.05);
       position: relative;
       overflow-x: hidden;
+    }
+
+    /* 배경 음악(BGM) 플로팅 토글 버튼 */
+    .bgm-btn {
+      position: fixed;
+      top: 16px;
+      right: max(16px, calc(50% - 204px));
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line-color);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      color: var(--point-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 900;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .bgm-btn:active {
+      transform: scale(0.94);
+    }
+
+    .bgm-btn.playing {
+      background-color: var(--point-color);
+      color: #ffffff;
+      border-color: var(--point-color);
+    }
+
+    .bgm-btn.playing svg {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     section {
@@ -79,9 +120,9 @@
 
     /* 1. 커버 섹션 */
     .cover-section {
-      padding: 40px 20px;
+      padding: 44px 20px 40px;
       background: linear-gradient(180deg, #f7f3ed 0%, #ffffff 100%);
-      border-bottom: none;
+      border-bottom: 8px solid var(--bg-color);
     }
 
     .cover-tag {
@@ -125,7 +166,146 @@
       color: var(--point-color);
     }
 
-    /* 2. 초대 인사말 */
+    /* 2. 미니 달력 & D-Day 카운터 */
+    .calendar-card {
+      background: var(--bg-color);
+      border: 1px solid var(--line-color);
+      border-radius: 16px;
+      padding: 24px 18px;
+      margin-bottom: 20px;
+    }
+
+    .calendar-header {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px 2px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .cal-weekday {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 8px;
+    }
+
+    .cal-weekday.sun {
+      color: var(--holiday-color);
+    }
+
+    .cal-day {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      color: var(--text-main);
+      border-radius: 50%;
+    }
+
+    .cal-day.sun,
+    .cal-day.holiday {
+      color: var(--holiday-color);
+    }
+
+    .cal-day.target-day {
+      background-color: var(--point-color);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(147, 125, 106, 0.35);
+      position: relative;
+    }
+
+    .dday-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--line-color);
+      border-radius: 14px;
+      padding: 18px 14px;
+    }
+
+    .dday-boxes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dday-unit {
+      background: var(--bg-color);
+      border-radius: 10px;
+      padding: 10px 0;
+      width: 64px;
+    }
+
+    .dday-num {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--point-color);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .dday-label {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .dday-colon {
+      font-weight: 700;
+      color: var(--accent-color);
+      font-size: 14px;
+    }
+
+    .dday-message {
+      font-size: 13.5px;
+      color: #4a4a4a;
+      word-break: keep-all;
+      margin-bottom: 16px;
+    }
+
+    .dday-message strong {
+      color: var(--point-color);
+      font-weight: 700;
+    }
+
+    .cal-save-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 16px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--accent-color);
+      border-radius: 8px;
+      color: var(--point-color);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .cal-save-btn:active {
+      background-color: #f3ede4;
+    }
+
+    /* 3. 초대 인사말 */
     .greeting-text {
       font-size: 14.5px;
       line-height: 1.85;
@@ -144,11 +324,12 @@
       width: 100%;
     }
 
-    /* 3. 갤러리 */
+    /* 4. 갤러리 */
     .swiper {
       width: 100%;
       height: 320px;
       border-radius: 12px;
+      position: relative;
     }
 
     .swiper-slide {
@@ -156,6 +337,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: zoom-in;
     }
 
     .swiper-slide img {
@@ -164,7 +346,84 @@
       object-fit: cover;
     }
 
-    /* 4. 오시는 길 */
+    .swiper-pagination-bullet-active {
+      background: var(--point-color);
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.78);
+      color: var(--point-color);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .gallery-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* 갤러리 라이트박스 (전체 화면 확대 모달) */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(18, 18, 18, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      padding: 20px;
+    }
+
+    .lightbox-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      max-height: 80dvh;
+      border-radius: 8px;
+      object-fit: contain;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-caption {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    /* 5. 오시는 길 */
     .info-box {
       background: var(--bg-color);
       padding: 20px;
@@ -175,7 +434,8 @@
 
     .info-row {
       display: flex;
-      margin-bottom: 8px;
+      align-items: flex-start;
+      margin-bottom: 12px;
       font-size: 14px;
     }
 
@@ -191,8 +451,33 @@
     }
 
     .info-value {
+      flex: 1;
       color: #333;
       word-break: keep-all;
+    }
+
+    .addr-copy-wrap {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-copy-btn {
+      flex-shrink: 0;
+      background-color: #ffffff;
+      border: 1px solid var(--accent-color);
+      color: var(--point-color);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .mini-copy-btn:active {
+      background-color: #f3ede4;
     }
 
     .nav-buttons {
@@ -226,42 +511,84 @@
       color: #ffffff;
     }
 
-    /* 5. 마음 전하실 곳 (계좌) */
-    .acc-box {
-      background: #fafafa;
-      border: 1px solid var(--line-color);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 12px;
-      text-align: left;
+    /* 6. 연락처 & 공유하기 */
+    .contact-list {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .contact-card {
+      background-color: var(--bg-color);
+      border: 1px solid var(--line-color);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
     }
 
-    .acc-details {
-      font-size: 13.5px;
-      line-height: 1.5;
+    .contact-person {
+      text-align: left;
     }
 
-    .acc-title {
-      font-weight: 600;
+    .contact-role {
+      font-size: 12px;
       color: var(--point-color);
+      font-weight: 600;
       margin-bottom: 2px;
     }
 
-    .acc-number {
-      color: #555;
+    .contact-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
     }
 
-    .copy-btn {
-      background: var(--point-color);
-      color: #fff;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 12px;
+    .contact-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .contact-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 1px solid var(--line-color);
+      color: var(--point-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .contact-icon-btn:active {
+      background-color: #f3ede4;
+    }
+
+    .share-link-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--point-color);
+      background-color: #ffffff;
+      color: var(--point-color);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .share-link-btn:active {
+      background-color: var(--bg-color);
     }
 
     /* 토스트 알림 */
@@ -270,15 +597,16 @@
       bottom: 30px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: rgba(0, 0, 0, 0.75);
+      background-color: rgba(43, 43, 43, 0.9);
       color: #ffffff;
       padding: 10px 20px;
       border-radius: 20px;
       font-size: 13px;
+      white-space: nowrap;
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
-      z-index: 999;
+      z-index: 1100;
     }
 
     #toast.show {
@@ -297,20 +625,133 @@
 </head>
 <body>
   <div class="wrapper">
-    <!-- 커버 -->
+    <!-- 배경 음악(BGM) 오디오 및 토글 버튼 -->
+    <audio id="bgm-audio" src="./assets/bgm.mp3" loop preload="none"></audio>
+    <button type="button" class="bgm-btn" id="bgm-toggle" onclick="toggleBGM()" aria-label="배경음악 재생 또는 정지" title="배경음악">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </button>
+
+    <!-- 1. 커버 -->
     <section class="cover-section">
       <div class="cover-tag">FIRST BIRTHDAY</div>
       <h1 class="cover-name">한도윤의 첫 번째 생일</h1>
       <div class="cover-img-box" data-aos="fade-up">
-        <!-- 메인 사진 경로 지정 -->
-        <img src="./assets/main.jpg" alt="도윤이 대표 사진" onerror="this.src='https://via.placeholder.com/400x500?text=Baby+Photo'" />
+        <img src="./assets/main.jpg" alt="도윤이 대표 사진" onerror="handleImgError(this, 'DOYOON')" />
       </div>
       <div class="cover-date" data-aos="fade-up" data-aos-delay="100">
         2027. 01. 02 SAT 12:00 PM
       </div>
     </section>
 
-    <!-- 초대 글 -->
+    <!-- 2. 미니 달력 & D-Day 카운트다운 -->
+    <section data-aos="fade-up">
+      <div class="sub-title">CALENDAR</div>
+      <div class="main-title">소중한 날을 기억해 주세요</div>
+
+      <div class="calendar-card">
+        <div class="calendar-header">2027년 1월</div>
+        <div class="calendar-grid">
+          <div class="cal-weekday sun">SUN</div>
+          <div class="cal-weekday">MON</div>
+          <div class="cal-weekday">TUE</div>
+          <div class="cal-weekday">WED</div>
+          <div class="cal-weekday">THU</div>
+          <div class="cal-weekday">FRI</div>
+          <div class="cal-weekday">SAT</div>
+
+          <!-- 2027년 1월 1일은 금요일 -->
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+          <div class="cal-day holiday">1</div>
+          <div class="cal-day target-day">2</div>
+
+          <div class="cal-day sun">3</div>
+          <div class="cal-day">4</div>
+          <div class="cal-day">5</div>
+          <div class="cal-day">6</div>
+          <div class="cal-day">7</div>
+          <div class="cal-day">8</div>
+          <div class="cal-day">9</div>
+
+          <div class="cal-day sun">10</div>
+          <div class="cal-day">11</div>
+          <div class="cal-day">12</div>
+          <div class="cal-day">13</div>
+          <div class="cal-day">14</div>
+          <div class="cal-day">15</div>
+          <div class="cal-day">16</div>
+
+          <div class="cal-day sun">17</div>
+          <div class="cal-day">18</div>
+          <div class="cal-day">19</div>
+          <div class="cal-day">20</div>
+          <div class="cal-day">21</div>
+          <div class="cal-day">22</div>
+          <div class="cal-day">23</div>
+
+          <div class="cal-day sun">24</div>
+          <div class="cal-day">25</div>
+          <div class="cal-day">26</div>
+          <div class="cal-day">27</div>
+          <div class="cal-day">28</div>
+          <div class="cal-day">29</div>
+          <div class="cal-day">30</div>
+
+          <div class="cal-day sun">31</div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+          <div class="cal-day"></div>
+        </div>
+      </div>
+
+      <div class="dday-wrapper">
+        <div class="dday-boxes" id="dday-boxes">
+          <div class="dday-unit">
+            <span class="dday-num" id="dday-days">00</span>
+            <span class="dday-label">DAYS</span>
+          </div>
+          <span class="dday-colon">:</span>
+          <div class="dday-unit">
+            <span class="dday-num" id="dday-hours">00</span>
+            <span class="dday-label">HOURS</span>
+          </div>
+          <span class="dday-colon">:</span>
+          <div class="dday-unit">
+            <span class="dday-num" id="dday-mins">00</span>
+            <span class="dday-label">MIN</span>
+          </div>
+          <span class="dday-colon">:</span>
+          <div class="dday-unit">
+            <span class="dday-num" id="dday-secs">00</span>
+            <span class="dday-label">SEC</span>
+          </div>
+        </div>
+        <p class="dday-message" id="dday-message">
+          도윤이의 첫 번째 생일까지 <strong id="dday-badge">D-0</strong> 남았습니다.
+        </p>
+        <button type="button" class="cal-save-btn" onclick="downloadICS()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          캘린더에 일정 저장
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. 초대 글 -->
     <section data-aos="fade-up">
       <div class="sub-title">INVITATION</div>
       <div class="main-title">소중한 분들을 초대합니다</div>
@@ -328,22 +769,25 @@
       </div>
     </section>
 
-    <!-- 성장 갤러리 -->
+    <!-- 4. 성장 갤러리 (터치 시 크게 보기) -->
     <section data-aos="fade-up">
       <div class="sub-title">GALLERY</div>
       <div class="main-title">도윤이의 지난 1년</div>
       <div class="swiper">
         <div class="swiper-wrapper">
-          <div class="swiper-slide"><img src="./assets/gallery1.jpg" alt="사진1" onerror="this.src='https://via.placeholder.com/400x320?text=Photo+1'" /></div>
-          <div class="swiper-slide"><img src="./assets/gallery2.jpg" alt="사진2" onerror="this.src='https://via.placeholder.com/400x320?text=Photo+2'" /></div>
-          <div class="swiper-slide"><img src="./assets/gallery3.jpg" alt="사진3" onerror="this.src='https://via.placeholder.com/400x320?text=Photo+3'" /></div>
-          <div class="swiper-slide"><img src="./assets/gallery4.jpg" alt="사진4" onerror="this.src='https://via.placeholder.com/400x320?text=Photo+4'" /></div>
+          <div class="swiper-slide" onclick="openLightbox(this)"><img src="./assets/gallery1.jpg" alt="도윤이의 지난 1년 (1/4)" onerror="handleImgError(this, 'PHOTO 01')" /></div>
+          <div class="swiper-slide" onclick="openLightbox(this)"><img src="./assets/gallery2.jpg" alt="도윤이의 지난 1년 (2/4)" onerror="handleImgError(this, 'PHOTO 02')" /></div>
+          <div class="swiper-slide" onclick="openLightbox(this)"><img src="./assets/gallery3.jpg" alt="도윤이의 지난 1년 (3/4)" onerror="handleImgError(this, 'PHOTO 03')" /></div>
+          <div class="swiper-slide" onclick="openLightbox(this)"><img src="./assets/gallery4.jpg" alt="도윤이의 지난 1년 (4/4)" onerror="handleImgError(this, 'PHOTO 04')" /></div>
         </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
         <div class="swiper-pagination"></div>
       </div>
+      <p class="gallery-hint">사진을 누르면 크게 보실 수 있습니다</p>
     </section>
 
-    <!-- 오시는 길 -->
+    <!-- 5. 오시는 길 -->
     <section data-aos="fade-up">
       <div class="sub-title">LOCATION</div>
       <div class="main-title">오시는 길</div>
@@ -355,11 +799,18 @@
         </div>
         <div class="info-row">
           <div class="info-label">장소</div>
-          <div class="info-value"><strong>워킹온더클라우드(63빌딩)</strong></div>
+          <div class="info-value"><strong>워킹온더클라우드 (63빌딩)</strong></div>
         </div>
         <div class="info-row">
           <div class="info-label">주소</div>
-          <div class="info-value">서울 영등포구 63로 50 서울시 영등포구 여의도동 60 한화생명빌딩 59층</div>
+          <div class="info-value addr-copy-wrap">
+            <span>서울 영등포구 63로 50 (여의도동 60), 한화생명빌딩 59층</span>
+            <button type="button" class="mini-copy-btn" onclick="copyText('서울 영등포구 63로 50', '주소가 복사되었습니다.')">복사</button>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">셔틀버스</div>
+          <div class="info-value">5호선 여의나루역 4번 출구, 9호선 샛강역 1번 출구, 1호선 대방역 6번 출구 앞 무료 셔틀 운행</div>
         </div>
         <div class="info-row">
           <div class="info-label">주차 안내</div>
@@ -367,37 +818,68 @@
         </div>
       </div>
 
-      <!-- 길찾기 버튼 (실제 목적지 이름 또는 주소 검색 URL로 교체) -->
+      <!-- 길찾기 버튼 -->
       <div class="nav-buttons">
-        <a href="https://map.kakao.com/link/search/관악구" target="_blank" class="nav-btn btn-kakao">카카오맵 길찾기</a>
-        <a href="https://m.map.naver.com/search2/search.naver?query=관악구" target="_blank" class="nav-btn btn-naver">네이버지도 길찾기</a>
+        <a href="https://map.kakao.com/link/search/워킹온더클라우드" target="_blank" rel="noopener noreferrer" class="nav-btn btn-kakao">카카오맵 길찾기</a>
+        <a href="https://map.naver.com/p/search/워킹온더클라우드" target="_blank" rel="noopener noreferrer" class="nav-btn btn-naver">네이버지도 길찾기</a>
       </div>
     </section>
 
-    <!-- 마음 전하실 곳 (선택 사항) -->
-    <!--<section data-aos="fade-up">-->
-    <!--  <div class="sub-title">CONGRATULATIONS</div>-->
-    <!--  <div class="main-title">마음 전하실 곳</div>-->
-    <!--  <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">-->
-    <!--    참석이 어려우신 분들을 위해 계좌번호를 안내해 드립니다.<br />축하해 주시는 따뜻한 마음 감사히 받겠습니다.-->
-    <!--  </p>-->
+    <!-- 6. 연락처 & 링크 공유 -->
+    <section data-aos="fade-up">
+      <div class="sub-title">CONTACT &amp; SHARE</div>
+      <div class="main-title">축하 인사 및 초대장 공유</div>
 
-    <!--  <div class="acc-box">-->
-    <!--    <div class="acc-details">-->
-    <!--      <div class="acc-title">아빠 한규형</div>-->
-    <!--      <div class="acc-number">○○은행 123-456-789012</div>-->
-    <!--    </div>-->
-    <!--    <button class="copy-btn" onclick="copyAccount('123456789012')">복사</button>-->
-    <!--  </div>-->
+      <div class="contact-list">
+        <div class="contact-card">
+          <div class="contact-person">
+            <div class="contact-role">아빠</div>
+            <div class="contact-name">한규형</div>
+          </div>
+          <div class="contact-actions">
+            <!-- 실제 전화번호로 수정하세요 -->
+            <a href="tel:010-0000-0000" class="contact-icon-btn" aria-label="아빠 한규형에게 전화하기" title="전화하기">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </a>
+            <a href="sms:010-0000-0000" class="contact-icon-btn" aria-label="아빠 한규형에게 문자 보내기" title="문자 보내기">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
 
-    <!--  <div class="acc-box">-->
-    <!--    <div class="acc-details">-->
-    <!--      <div class="acc-title">엄마 홍남기</div>-->
-    <!--      <div class="acc-number">○○은행 987-654-321098</div>-->
-    <!--    </div>-->
-    <!--    <button class="copy-btn" onclick="copyAccount('987654321098')">복사</button>-->
-    <!--  </div>-->
-    <!--</section>-->
+        <div class="contact-card">
+          <div class="contact-person">
+            <div class="contact-role">엄마</div>
+            <div class="contact-name">홍남기</div>
+          </div>
+          <div class="contact-actions">
+            <!-- 실제 전화번호로 수정하세요 -->
+            <a href="tel:010-0000-0000" class="contact-icon-btn" aria-label="엄마 홍남기에게 전화하기" title="전화하기">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </a>
+            <a href="sms:010-0000-0000" class="contact-icon-btn" aria-label="엄마 홍남기에게 문자 보내기" title="문자 보내기">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="share-link-btn" onclick="copyShareUrl()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        초대장 링크 복사하기
+      </button>
+    </section>
 
     <!-- 푸터 -->
     <footer>
@@ -405,25 +887,34 @@
     </footer>
   </div>
 
-  <div id="toast">계좌번호가 복사되었습니다.</div>
+  <!-- 갤러리 전체 화면 모달 (라이트박스) -->
+  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="닫기">&times;</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="확대 사진" />
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <div id="toast">복사되었습니다.</div>
 
   <!-- 스크립트 라이브러리 -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
-    // 스크롤 애니메이션 초기화
     AOS.init({
       duration: 800,
       once: true,
       offset: 60
     });
 
-    // 사진 갤러리 슬라이더 초기화
     const swiper = new Swiper('.swiper', {
       loop: true,
       autoplay: {
         delay: 3500,
         disableOnInteraction: false,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
       },
       pagination: {
         el: '.swiper-pagination',
@@ -431,17 +922,193 @@
       },
     });
 
-    // 계좌번호 복사 토스트 함수
-    function copyAccount(accNum) {
-      navigator.clipboard.writeText(accNum).then(() => {
-        const toast = document.getElementById("toast");
-        toast.classList.add("show");
-        setTimeout(() => {
-          toast.classList.remove("show");
-        }, 2000);
-      }).catch(err => {
-        alert("계좌번호 복사에 실패했습니다.");
-      });
+    // 배경 음악(BGM) 재생/정지 토글
+    function toggleBGM() {
+      const audio = document.getElementById('bgm-audio');
+      const btn = document.getElementById('bgm-toggle');
+
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.classList.add('playing');
+          showToast('배경음악이 재생됩니다.');
+        }).catch(() => {
+          showToast('배경음악 파일(./assets/bgm.mp3)을 확인해 주세요.');
+        });
+      } else {
+        audio.pause();
+        btn.classList.remove('playing');
+        showToast('배경음악이 일시정지되었습니다.');
+      }
+    }
+
+    // 갤러리 라이트박스 열기/닫기
+    function openLightbox(slideEl) {
+      const img = slideEl.querySelector('img');
+      if (!img) return;
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('lightbox-img');
+      const caption = document.getElementById('lightbox-caption');
+
+      modalImg.src = img.src;
+      caption.textContent = img.alt || '';
+      modal.classList.add('open');
+      swiper.autoplay.stop();
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox-img') return;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('open');
+      swiper.autoplay.start();
+    }
+
+    // 오프라인에서도 안전한 인라인 SVG 대체 이미지 처리
+    function handleImgError(imgEl, labelText) {
+      imgEl.onerror = null;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+        <rect width="100%" height="100%" fill="#eae5df"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#937d6a" font-family="sans-serif" font-size="16" letter-spacing="2">${labelText}</text>
+      </svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // D-Day 카운트다운 로직 (한국 표준시 2027-01-02 12:00:00 기준)
+    function updateCountdown() {
+      const targetDate = new Date('2027-01-02T12:00:00+09:00');
+      const now = new Date();
+      const diff = targetDate - now;
+
+      const daysEl = document.getElementById('dday-days');
+      const hoursEl = document.getElementById('dday-hours');
+      const minsEl = document.getElementById('dday-mins');
+      const secsEl = document.getElementById('dday-secs');
+      const msgEl = document.getElementById('dday-message');
+
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const eventStart = new Date(2027, 0, 2);
+      const dayDiff = Math.round((eventStart - todayStart) / (1000 * 60 * 60 * 24));
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minsEl.textContent = String(mins).padStart(2, '0');
+        secsEl.textContent = String(secs).padStart(2, '0');
+
+        if (dayDiff === 0) {
+          msgEl.innerHTML = '오늘은 도윤이의 첫 번째 생일 <strong>D-DAY</strong>입니다.';
+        } else {
+          msgEl.innerHTML = `도윤이의 첫 번째 생일까지 <strong>D-${dayDiff}</strong> 남았습니다.`;
+        }
+      } else {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minsEl.textContent = '00';
+        secsEl.textContent = '00';
+
+        if (dayDiff === 0) {
+          msgEl.innerHTML = '오늘은 도윤이의 첫 번째 생일 <strong>D-DAY</strong>입니다.';
+        } else {
+          msgEl.innerHTML = `도윤이의 첫 번째 생일이 지났습니다 (<strong>D+${Math.abs(dayDiff)}</strong>)`;
+        }
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 토스트 알림 공통 함수
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    // 텍스트 복사 (구형 인앱 브라우저 폴백 포함)
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopyText(text, successMsg);
+        });
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        alert('복사에 실패했습니다. 직접 선택하여 복사해 주세요.');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // 초대장 URL 복사
+    function copyShareUrl() {
+      const shareUrl = 'https://kyoohyunghan.github.io/doyoon-first-birthday-party-invitation-card/';
+      copyText(shareUrl, '초대장 링크가 복사되었습니다.');
+    }
+
+    // 캘린더(.ics) 파일 생성 및 다운로드
+    function downloadICS() {
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Doyoon First Birthday//Invitation//KO',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:doyoon-1st-birthday-20270102@invitation',
+        'DTSTAMP:20261201T000000Z',
+        'DTSTART;TZID=Asia/Seoul:20270102T120000',
+        'DTEND;TZID=Asia/Seoul:20270102T140000',
+        'SUMMARY:한도윤 첫 번째 생일 (돌잔치)',
+        'LOCATION:워킹온더클라우드 (서울 영등포구 63로 50, 한화생명빌딩 59층)',
+        'DESCRIPTION:아빠 한규형 · 엄마 홍남기의 아들 도윤이의 첫 번째 생일에 초대합니다.',
+        'BEGIN:VALARM',
+        'TRIGGER:-P1D',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:내일은 한도윤 첫 번째 생일입니다.',
+        'END:VALARM',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT1H',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:1시간 뒤 한도윤 첫 번째 생일이 시작됩니다.',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ];
+
+      const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', '한도윤_첫번째_생일.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('일정 파일(.ics)이 저장되었습니다.');
     }
   </script>
 </body>
