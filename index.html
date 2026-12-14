@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 검색 엔진 색인 차단 (링크를 공유받은 지인만 열람) -->
+  <meta name="robots" content="noindex, nofollow" />
   
   <!-- 카카오톡 및 SNS 공유 메타태그 (Open Graph) -->
   <title>도윤이의 첫 번째 생일에 초대합니다</title>
@@ -444,7 +446,7 @@
     }
 
     .info-label {
-      width: 70px;
+      width: 72px;
       font-weight: 600;
       color: var(--point-color);
       flex-shrink: 0;
@@ -454,6 +456,13 @@
       flex: 1;
       color: #333;
       word-break: keep-all;
+    }
+
+    .info-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .addr-copy-wrap {
@@ -511,84 +520,53 @@
       color: #ffffff;
     }
 
-    /* 6. 연락처 & 공유하기 */
-    .contact-list {
+    /* 6. 초대장 공유 섹션 */
+    .share-section {
+      padding: 36px 24px;
+      border-bottom: none;
+    }
+
+    .share-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .share-btn-group {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 10px;
     }
 
-    .contact-card {
-      background-color: var(--bg-color);
-      border: 1px solid var(--line-color);
-      border-radius: 12px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .contact-person {
-      text-align: left;
-    }
-
-    .contact-role {
-      font-size: 12px;
-      color: var(--point-color);
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .contact-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .contact-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .contact-icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background-color: #ffffff;
-      border: 1px solid var(--line-color);
-      color: var(--point-color);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: background-color 0.2s;
-    }
-
-    .contact-icon-btn:active {
-      background-color: #f3ede4;
-    }
-
-    .share-link-btn {
-      width: 100%;
-      padding: 13px 16px;
+    .share-btn {
+      flex: 1;
+      padding: 13px 12px;
       border-radius: 10px;
-      border: 1px solid var(--point-color);
-      background-color: #ffffff;
-      color: var(--point-color);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
-      transition: background-color 0.2s;
+      transition: opacity 0.2s, background-color 0.2s;
     }
 
-    .share-link-btn:active {
-      background-color: var(--bg-color);
+    .share-btn.primary {
+      background-color: var(--point-color);
+      border: 1px solid var(--point-color);
+      color: #ffffff;
+    }
+
+    .share-btn.secondary {
+      background-color: #ffffff;
+      border: 1px solid var(--point-color);
+      color: var(--point-color);
+    }
+
+    .share-btn:active {
+      opacity: 0.85;
     }
 
     /* 토스트 알림 */
@@ -799,7 +777,10 @@
         </div>
         <div class="info-row">
           <div class="info-label">장소</div>
-          <div class="info-value"><strong>워킹온더클라우드 (63빌딩)</strong></div>
+          <div class="info-value">
+            <strong>워킹온더클라우드 (63빌딩)</strong>
+            <span class="info-sub">63스퀘어 1층 고층부 전용 엘리베이터 이용 (59층)</span>
+          </div>
         </div>
         <div class="info-row">
           <div class="info-label">주소</div>
@@ -825,60 +806,28 @@
       </div>
     </section>
 
-    <!-- 6. 연락처 & 링크 공유 -->
-    <section data-aos="fade-up">
-      <div class="sub-title">CONTACT &amp; SHARE</div>
-      <div class="main-title">축하 인사 및 초대장 공유</div>
-
-      <div class="contact-list">
-        <div class="contact-card">
-          <div class="contact-person">
-            <div class="contact-role">아빠</div>
-            <div class="contact-name">한규형</div>
-          </div>
-          <div class="contact-actions">
-            <!-- 실제 전화번호로 수정하세요 -->
-            <a href="tel:010-0000-0000" class="contact-icon-btn" aria-label="아빠 한규형에게 전화하기" title="전화하기">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-            </a>
-            <a href="sms:010-0000-0000" class="contact-icon-btn" aria-label="아빠 한규형에게 문자 보내기" title="문자 보내기">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-card">
-          <div class="contact-person">
-            <div class="contact-role">엄마</div>
-            <div class="contact-name">홍남기</div>
-          </div>
-          <div class="contact-actions">
-            <!-- 실제 전화번호로 수정하세요 -->
-            <a href="tel:010-0000-0000" class="contact-icon-btn" aria-label="엄마 홍남기에게 전화하기" title="전화하기">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-            </a>
-            <a href="sms:010-0000-0000" class="contact-icon-btn" aria-label="엄마 홍남기에게 문자 보내기" title="문자 보내기">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
+    <!-- 6. 초대장 공유 -->
+    <section class="share-section" data-aos="fade-up">
+      <p class="share-desc">함께 축하해 주실 분들께 초대장을 전해 주세요.</p>
+      <div class="share-btn-group">
+        <button type="button" class="share-btn primary" onclick="shareInvitation()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          초대장 공유하기
+        </button>
+        <button type="button" class="share-btn secondary" onclick="copyShareUrl()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          링크 복사
+        </button>
       </div>
-
-      <button type="button" class="share-link-btn" onclick="copyShareUrl()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-        </svg>
-        초대장 링크 복사하기
-      </button>
     </section>
 
     <!-- 푸터 -->
@@ -956,11 +905,21 @@
     }
 
     function closeLightbox(event) {
-      if (event.target.id === 'lightbox-img') return;
+      if (event && event.target && event.target.id === 'lightbox-img') return;
       const modal = document.getElementById('lightbox-modal');
       modal.classList.remove('open');
       swiper.autoplay.start();
     }
+
+    // ESC 키로 라이트박스 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('lightbox-modal');
+        if (modal.classList.contains('open')) {
+          closeLightbox();
+        }
+      }
+    });
 
     // 오프라인에서도 안전한 인라인 SVG 대체 이미지 처리
     function handleImgError(imgEl, labelText) {
@@ -1063,10 +1022,22 @@
       document.body.removeChild(textArea);
     }
 
-    // 초대장 URL 복사
+    // 모바일 기본 공유 시트 실행 (미지원 환경에서는 링크 복사)
+    const SHARE_URL = 'https://kyoohyunghan.github.io/doyoon-first-birthday-party-invitation-card/';
+    function shareInvitation() {
+      if (navigator.share) {
+        navigator.share({
+          title: '도윤이의 첫 번째 생일에 초대합니다',
+          text: '2027년 1월 2일 (토) 오후 12시 / 워킹온더클라우드 (63빌딩 59층)',
+          url: SHARE_URL
+        }).catch(() => {});
+      } else {
+        copyShareUrl();
+      }
+    }
+
     function copyShareUrl() {
-      const shareUrl = 'https://kyoohyunghan.github.io/doyoon-first-birthday-party-invitation-card/';
-      copyText(shareUrl, '초대장 링크가 복사되었습니다.');
+      copyText(SHARE_URL, '초대장 링크가 복사되었습니다.');
     }
 
     // 캘린더(.ics) 파일 생성 및 다운로드
